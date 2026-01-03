@@ -30,8 +30,14 @@ api.interceptors.response.use(
 );
 
 // Auth
-export async function register(email, password, name) {
-  const res = await api.post('/auth/register', { email, password, name });
+export async function register(email, password, name, organization, team) {
+  const res = await api.post('/auth/register', { 
+    email, 
+    password, 
+    name,
+    org: organization,
+    team
+  });
   return res.data;
 }
 
