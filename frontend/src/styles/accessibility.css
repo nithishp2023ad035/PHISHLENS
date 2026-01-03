@@ -1,0 +1,307 @@
+/* Accessibility improvements */
+
+/* Skip to main content link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #6366f1;
+  color: white;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  z-index: 100;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Screen reader only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Focus indicators */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #6366f1;
+  outline-offset: 2px;
+}
+
+/* High contrast focus for better visibility */
+@media (prefers-contrast: high) {
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+/* Keyboard navigation styles */
+.keyboard-user *:focus {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+/* Disabled state should be clear */
+button:disabled,
+input:disabled,
+select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Better color contrast for text */
+.text-muted {
+  color: #64748b;
+}
+
+/* Ensure sufficient contrast on badges */
+.type-badge,
+.diff-badge {
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+}
+
+.type-badge.email {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.type-badge.sms {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.diff-badge.easy {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.diff-badge.medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.diff-badge.hard {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Error messages should be clear */
+.error {
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  border-left: 4px solid #dc2626;
+}
+
+/* Success messages */
+.success {
+  color: #16a34a;
+  background: #dcfce7;
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  border-left: 4px solid #16a34a;
+}
+
+/* ARIA live regions for screen readers */
+[aria-live="polite"],
+[aria-live="assertive"] {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Loading state announcements */
+.loading[aria-busy="true"]::after {
+  content: 'Loading...';
+  position: absolute;
+  left: -10000px;
+}
+
+/* Form validation feedback */
+.form-error {
+  color: #dc2626;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.form-success {
+  color: #16a34a;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+/* Required field indicator */
+.required::after {
+  content: '*';
+  color: #dc2626;
+  margin-left: 0.25rem;
+}
+
+/* Better link styling */
+a {
+  text-decoration: none;
+  color: #6366f1;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #4f46e5;
+  text-decoration: underline;
+}
+
+a:visited {
+  color: #7c3aed;
+}
+
+/* Table accessibility */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th {
+  text-align: left;
+  font-weight: 600;
+}
+
+/* Ensure table headers are associated */
+th[scope="col"] {
+  background: #f8fafc;
+  padding: 0.75rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Caption for tables */
+caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Button groups should indicate which is selected */
+.login-tabs button[aria-selected="true"] {
+  background: #6366f1;
+  color: white;
+}
+
+/* Tooltip accessibility */
+[role="tooltip"] {
+  position: absolute;
+  background: #1e293b;
+  color: white;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+/* Dialog/Modal accessibility */
+[role="dialog"] {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+[role="dialog"]::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Status messages */
+.status-message {
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  margin-bottom: 1rem;
+}
+
+.status-message.info {
+  background: #dbeafe;
+  color: #1e40af;
+  border-left: 4px solid #3b82f6;
+}
+
+.status-message.warning {
+  background: #fef3c7;
+  color: #92400e;
+  border-left: 4px solid #f59e0b;
+}
+
+/* Landmark regions */
+main {
+  min-height: calc(100vh - 60px);
+}
+
+nav[role="navigation"] {
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Focus trap for modals */
+.modal-open {
+  overflow: hidden;
+}
+
+/* Announcement for dynamic content */
+.announcement {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Print-friendly styles */
+@media print {
+  .no-print,
+  nav,
+  button,
+  .action-buttons {
+    display: none !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    color: #000;
+    background: #fff;
+  }
+  
+  a {
+    text-decoration: underline;
+    color: #000;
+  }
+  
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+}

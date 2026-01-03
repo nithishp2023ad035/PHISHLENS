@@ -1,0 +1,9 @@
+node_modules
+npm-debug.log
+.git
+.env
+.vscode
+*.md
+dist
+build
+.DS_Store

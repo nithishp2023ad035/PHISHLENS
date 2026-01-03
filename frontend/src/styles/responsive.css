@@ -1,0 +1,388 @@
+/* Mobile-first responsive styles */
+/* Base mobile optimizations */
+body {
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: contain;
+}
+
+button, a, [role="button"] {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 12px 16px;
+}
+
+input, textarea, select {
+  font-size: 16px;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* Prevent zooming on input focus */
+input:focus, textarea:focus {
+  font-size: 16px;
+}
+
+/* Mobile-optimized safe area */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Tablets and below */
+@media (max-width: 768px) {
+  /* Navigation - Bottom tab bar style */
+  .nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    flex-direction: row;
+    gap: 0;
+    padding: 0;
+    border-top: 1px solid var(--gray-200);
+    border-bottom: none;
+    background: white;
+    z-index: 999;
+  }
+
+  .nav a, .nav button {
+    flex: 1;
+    padding: 12px 8px;
+    border-radius: 0;
+    font-size: 12px;
+    text-align: center;
+    min-height: 56px;
+  }
+
+  body {
+    padding-bottom: 70px;
+  }
+
+  /* Dashboard */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .stats-grid > div {
+    padding: 16px;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .score-badge {
+    margin: 0 auto;
+  }
+
+  /* Leaderboard */
+  .leaderboard-table {
+    font-size: 13px;
+  }
+
+  .leaderboard-table th,
+  .leaderboard-table td {
+    padding: 8px 12px;
+  }
+
+  .leaderboard-table th:nth-child(4),
+  .leaderboard-table td:nth-child(4),
+  .leaderboard-table th:nth-child(5),
+  .leaderboard-table td:nth-child(5) {
+    display: none;
+  }
+
+  /* Admin Panel */
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .scenario-table {
+    font-size: 13px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scenario-table th,
+  .scenario-table td {
+    padding: 12px;
+  }
+
+  /* Forms */
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Scenario Page */
+  .action-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    position: sticky;
+    bottom: 70px;
+    background: white;
+    border-top: 1px solid var(--gray-200);
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .action-btn {
+    flex: 1;
+    min-width: 100px;
+  }
+
+  /* Login Page */
+  .auth-page {
+    padding: 0;
+    min-height: 100vh;
+  }
+
+  .auth-card {
+    border-radius: 24px 24px 0 0;
+    padding: 24px 16px;
+  }
+
+  .auth-tabs button {
+    flex: 1;
+    min-height: 44px;
+  }
+
+  .auth-tabs button.active {
+    border-bottom: 3px solid #0ea5e9;
+  }
+
+  /* Cards */
+  .card {
+    border-radius: 16px;
+    padding: 16px;
+    margin: 8px;
+  }
+
+  /* Modals and panels */
+  .modal, .panel {
+    border-radius: 24px 24px 0 0;
+    max-width: 100%;
+    margin: 0;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  /* Base typography */
+  h1 {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  h3 {
+    font-size: 16px;
+  }
+
+  p, body {
+    font-size: 16px;
+  }
+
+  /* Stats grid to single column */
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  /* Reduce chart height on mobile */
+  .chart-card .recharts-wrapper {
+    height: 250px !important;
+  }
+
+  /* Scenario card */
+  .scenario-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .email-meta,
+  .sms-meta {
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  /* Feedback card */
+  .feedback-card {
+    padding: 16px;
+  }
+
+  .feedback-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .feedback-actions button {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  /* Toast notifications - mobile optimized */
+  .toast-container {
+    top: auto;
+    bottom: 80px;
+    left: 8px;
+    right: 8px;
+    gap: 8px;
+  }
+
+  .toast {
+    min-width: auto;
+    max-width: calc(100vw - 16px);
+    border-radius: 12px;
+  }
+
+  /* Sticky action bar for scenarios */
+  .action-buttons {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 12px;
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.1);
+    gap: 8px;
+    z-index: 99;
+    display: flex;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--gray-200);
+  }
+
+  .scenario-page {
+    padding-bottom: 100px;
+  }
+
+  /* Loading states */
+  .loading {
+    padding: 32px 16px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .loading p {
+    font-size: 14px;
+    margin-top: 16px;
+  }
+
+  /* Assistant Panel */
+  .assistant-panel {
+    max-height: 70vh;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .assistant-header {
+    padding: 16px;
+  }
+
+  .assistant-body {
+    max-height: calc(70vh - 100px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Better spacing for all buttons */
+  button, .button {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  /* Forms */
+  label {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  input, textarea, select {
+    font-size: 16px !important;
+    padding: 14px;
+    border-radius: 12px;
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+  .login-card {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .scenario-page {
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+/* Print styles */
+@media print {
+  nav,
+  .action-buttons,
+  .feedback-actions,
+  button {
+    display: none;
+  }
+
+  .scenario-card,
+  .feedback-card {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+
+  @page {
+    margin: 1cm;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  button {
+    border: 2px solid currentColor;
+  }
+
+  .stat-card,
+  .chart-card,
+  .scenario-card {
+    border: 2px solid #000;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark mode support (if needed later) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --text-primary: #f5f5f5;
+    --text-secondary: #a0a0a0;
+    --border-color: #404040;
+  }
+}

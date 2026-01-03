@@ -1,0 +1,303 @@
+/* Enhanced animations and transitions */
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Pulse animation for important elements */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Shimmer loading effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Apply fade-in to page content */
+.dashboard,
+.scenario-page,
+.admin-page,
+.login-page {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Card entrance animations */
+.stat-card,
+.chart-card,
+.card {
+  animation: fadeIn 0.4s ease-out;
+  animation-fill-mode: both;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.05s; }
+.stat-card:nth-child(2) { animation-delay: 0.1s; }
+.stat-card:nth-child(3) { animation-delay: 0.15s; }
+.stat-card:nth-child(4) { animation-delay: 0.2s; }
+
+/* Toast slide-in animation */
+.toast {
+  animation: slideInRight 0.3s ease-out;
+}
+
+/* Button interactions */
+button {
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Ripple effect on button click */
+button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* Loading spinner smooth rotation */
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Scenario card hover effect */
+.scenario-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scenario-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Action button hover states */
+.action-btn {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.action-btn.report:hover {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+}
+
+.action-btn.ignore:hover {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.action-btn.click:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+/* Input focus animations */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  transition: all 0.2s ease;
+}
+
+/* Feedback card entrance */
+.feedback-card {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.feedback-header {
+  animation: pulse 0.5s ease-out;
+}
+
+@keyframes confettiFall {
+  0% { background-position: 0 -100px; }
+  100% { background-position: 0 200px; }
+}
+
+.feedback-card.correct {
+  background-image: radial-gradient(circle at 10% 20%, rgba(34, 197, 94, 0.15), transparent 25%),
+    radial-gradient(circle at 80% 0%, rgba(99, 102, 241, 0.12), transparent 20%),
+    radial-gradient(circle at 40% 60%, rgba(16, 185, 129, 0.2), transparent 25%);
+  background-size: 160% 160%;
+  animation: confettiFall 1.5s ease-in-out; 
+}
+
+/* Score badge pulse on update */
+.score-badge {
+  transition: all 0.3s ease;
+}
+
+.score-badge:hover {
+  transform: scale(1.05);
+}
+
+/* Table row hover */
+.leaderboard-table tr,
+.scenario-table tr {
+  transition: background-color 0.2s ease;
+}
+
+.leaderboard-table tbody tr:hover,
+.scenario-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Tab switch animation */
+.login-tabs button {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.login-tabs button.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #6366f1;
+  animation: slideInRight 0.3s ease-out;
+}
+
+/* Error message shake */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.error {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+.assistant-thread .assistant-msg:nth-child(1) { animation-delay: 0s; }
+.assistant-thread .assistant-msg:nth-child(2) { animation-delay: 0.05s; }
+.assistant-thread .assistant-msg:nth-child(3) { animation-delay: 0.1s; }
+.assistant-thread .assistant-msg:nth-child(4) { animation-delay: 0.15s; }
+.assistant-thread .assistant-msg:nth-child(5) { animation-delay: 0.2s; }
+
+/* Chart animations */
+.recharts-wrapper {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Badge animations */
+.type-badge,
+.diff-badge {
+  transition: all 0.2s ease;
+}
+
+.type-badge:hover,
+.diff-badge:hover {
+  transform: scale(1.1);
+}
+
+/* Nav link hover effect */
+nav a {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #6366f1;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+/* Reduce animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
